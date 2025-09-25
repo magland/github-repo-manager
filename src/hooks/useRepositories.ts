@@ -151,6 +151,7 @@ export const useRepositories = () => {
 
   const setCurrentOwnerType = useCallback((owner: string, type: 'user' | 'org') => {
     dispatch({ type: 'SET_OWNER_TYPE', payload: { owner, type } });
+    dispatch({ type: 'SET_PAGINATION', payload: { currentPage: 1 } });
     storeOwnerAndType(owner, type);
   }, []);
 

@@ -287,6 +287,9 @@ export const RepositoryTable: React.FC<RepositoryTableProps> = ({
                     {repo.archived && (
                       <span className="archived-badge">📦 Archived</span>
                     )}
+                    {repo.fork && (
+                      <span className="fork-badge">🍴 Fork</span>
+                    )}
                   </div>
                 </td>
                 <td className="description-cell">
@@ -356,9 +359,6 @@ export const RepositoryTable: React.FC<RepositoryTableProps> = ({
         <div className="pagination-info">
           <span>
             Page {pagination.currentPage}
-          </span>
-          <span className="pagination-details">
-            Showing {((pagination.currentPage - 1) * pagination.perPage) + 1}-{Math.min(pagination.currentPage * pagination.perPage, pagination.totalCount)} of {pagination.totalCount}
           </span>
         </div>
         
@@ -639,6 +639,14 @@ export const RepositoryTable: React.FC<RepositoryTableProps> = ({
         .archived-badge {
           background: #fef3c7;
           color: #92400e;
+          padding: 0.125rem 0.375rem;
+          border-radius: 0.375rem;
+          font-size: 0.75rem;
+          font-weight: 500;
+        }
+        .fork-badge {
+          background: #e0f2fe;
+          color: #0369a1;
           padding: 0.125rem 0.375rem;
           border-radius: 0.375rem;
           font-size: 0.75rem;

@@ -1,6 +1,6 @@
 # GitHub Repository Manager
 
-A simple React application for browsing GitHub repositories with a modern interface.
+A simple React application for browsing GitHub repositories.
 
 ## Features
 
@@ -12,7 +12,6 @@ A simple React application for browsing GitHub repositories with a modern interf
   - Last updated date
 - Sort and filter repositories
 - Direct links to GitHub repos
-- Responsive design for desktop and mobile
 
 ## Quick Start
 

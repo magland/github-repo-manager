@@ -45,10 +45,10 @@ export const TopicManager: React.FC<TopicManagerProps> = ({
 
     setIsLoading(true);
     try {
-      const updatedTopics = await githubClient.addRepositoryTopic(
+      const updatedTopics = await githubClient.setRepositoryTopics(
         repositoryOwner,
         repositoryName,
-        topicToAdd
+        [...currentTopics, topicToAdd]
       );
       onTopicsUpdated(updatedTopics);
       setNewTopic('');
@@ -62,10 +62,10 @@ export const TopicManager: React.FC<TopicManagerProps> = ({
   const handleRemoveTopic = async (topicToRemove: string) => {
     setIsLoading(true);
     try {
-      const updatedTopics = await githubClient.removeRepositoryTopic(
+      const updatedTopics = await githubClient.setRepositoryTopics(
         repositoryOwner,
         repositoryName,
-        topicToRemove
+        currentTopics.filter((topic) => topic !== topicToRemove)
       );
       onTopicsUpdated(updatedTopics);
     } catch (error) {

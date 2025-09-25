@@ -6,6 +6,7 @@ export interface GitHubRepository {
   html_url: string;
   private: boolean;
   archived: boolean;
+  fork: boolean;
   language: string | null;
   stargazers_count: number;
   forks_count: number;

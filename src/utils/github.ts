@@ -95,6 +95,7 @@ export class GitHubClient {
           html_url: repo.html_url as string,
           private: repo.private as boolean,
           archived: repo.archived as boolean,
+          fork: repo.fork as boolean,
           language: repo.language as string | null,
           stargazers_count: repo.stargazers_count as number,
           forks_count: repo.forks_count as number,
@@ -223,6 +224,7 @@ export class GitHubClient {
             html_url: repo.html_url as string,
             private: repo.private as boolean,
             archived: repo.archived as boolean,
+            fork: repo.fork as boolean,
             language: repo.language as string | null,
             stargazers_count: repo.stargazers_count as number,
             forks_count: repo.forks_count as number,
@@ -301,62 +303,12 @@ export class GitHubClient {
     }
   }
 
-  async addRepositoryTopic(
+  async setRepositoryTopics(
     owner: string,
     repo: string,
-    topic: string
+    topics: string[]
   ): Promise<string[]> {
-    if (!this.octokit) {
-      throw new Error('No authentication token provided');
-    }
-
-    try {
-      // First get current topics
-      const currentRepo = await this.octokit.rest.repos.get({
-        owner,
-        repo,
-      });
-
-      const currentTopics = currentRepo.data.topics || [];
-      
-      // Add the new topic if it doesn't already exist
-      if (!currentTopics.includes(topic)) {
-        const updatedTopics = [...currentTopics, topic];
-        return await this.updateRepositoryTopics(owner, repo, updatedTopics);
-      }
-
-      return currentTopics;
-    } catch (error: unknown) {
-      const err = error as { status?: number; message?: string };
-      throw new Error(`Failed to add topic: ${err.message || 'Unknown error'}`);
-    }
-  }
-
-  async removeRepositoryTopic(
-    owner: string,
-    repo: string,
-    topic: string
-  ): Promise<string[]> {
-    if (!this.octokit) {
-      throw new Error('No authentication token provided');
-    }
-
-    try {
-      // First get current topics
-      const currentRepo = await this.octokit.rest.repos.get({
-        owner,
-        repo,
-      });
-
-      const currentTopics = currentRepo.data.topics || [];
-      
-      // Remove the topic if it exists
-      const updatedTopics = currentTopics.filter(t => t !== topic);
-      return await this.updateRepositoryTopics(owner, repo, updatedTopics);
-    } catch (error: unknown) {
-      const err = error as { status?: number; message?: string };
-      throw new Error(`Failed to remove topic: ${err.message || 'Unknown error'}`);
-    }
+    return this.updateRepositoryTopics(owner, repo, topics);
   }
 }
 
